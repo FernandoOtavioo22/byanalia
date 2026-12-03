@@ -36,13 +36,13 @@ const CONFIG = {
    - image: ID da foto (Unsplash) ou caminho local, ex.: "img/vestido.jpg"
    --------------------------------------------------------- */
 const PRODUCTS = [
-  { name: "Vestido Chemise Jeans",     price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "Novo",     image: "1591369822096-ffd140ec948f", alt: "Vestido chemise jeans com botões" },
+  { name: "Vestido Chemise Jeans",     price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",           image: "1591369822096-ffd140ec948f", alt: "Vestido chemise jeans com botões" },
   { name: "Calça Alfaiataria Rosé",    price: "Sob consulta", sizes: ["36", "38", "40", "42"], badge: "",       image: "1594633312681-425c7b97ccd1", alt: "Calça de alfaiataria rosé com blusa off-white" },
   { name: "Camisa Off-White",          price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1581338834647-b0fb40704e21", alt: "Mulher usando camisa off-white e calça jeans" },
-  { name: "Suéter de Tricô Creme",     price: "Sob consulta", sizes: ["Único"],             badge: "Favorito", image: "1574201635302-388dd92a4c3f", alt: "Suéter de tricô na cor creme" },
+  { name: "Suéter de Tricô Creme",     price: "Sob consulta", sizes: ["Único"],             badge: "",       image: "1574201635302-388dd92a4c3f", alt: "Suéter de tricô na cor creme" },
   { name: "Saia Evasê Preta",          price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1583496661160-fb5886a0aaaa", alt: "Saia evasê preta com camisa xadrez" },
   { name: "Calça Jeans Reta",          price: "Sob consulta", sizes: ["36", "38", "40", "42"], badge: "",       image: "1598554747436-c9293d6a588f", alt: "Look com t-shirt branca e calça jeans reta" },
-  { name: "Kimono de Crochê",          price: "Sob consulta", sizes: ["Único"],             badge: "Novo",     image: "1434389677669-e08b4cac3105", alt: "Kimono de crochê na cor areia" },
+  { name: "Kimono de Crochê",          price: "Sob consulta", sizes: ["Único"],             badge: "",           image: "1434389677669-e08b4cac3105", alt: "Kimono de crochê na cor areia" },
   { name: "Sobretudo Camel",           price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1619086303291-0ef7699e4b31", alt: "Mulher usando sobretudo camel e calça branca" },
 ];
 
@@ -78,7 +78,7 @@ function renderProducts() {
   grid.innerHTML = PRODUCTS.map((p) => {
     const name = escapeHtml(p.name);
     return `
-      <li class="prod reveal">
+      <li class="prod">
         <div class="prod__media">
           <img loading="lazy" decoding="async" width="600" height="800"
                src="${imgUrl(p.image, 600, 800)}"
@@ -93,9 +93,9 @@ function renderProducts() {
             <p class="prod__price">${escapeHtml(p.price)}</p>
           </div>
           <p class="prod__sizes"><span class="sr-only">Tamanhos: </span>${p.sizes.map(escapeHtml).join("<span aria-hidden=\"true\"> · </span>")}</p>
-          <a class="btn btn--wa prod__btn" href="${waLink(CONFIG.messages.product(p.name))}"
+          <a class="prod__btn" href="${waLink(CONFIG.messages.product(p.name))}"
              target="_blank" rel="noopener" aria-label="Quero essa peça: ${name} (abre o WhatsApp)">
-            <span class="btn__wa" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>Quero essa peça!
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero essa peça!
           </a>
         </div>
       </li>`;
@@ -182,27 +182,6 @@ function initFloat() {
   zones.forEach((z) => io.observe(z));
 }
 
-/* ---------- Fade-in ao entrar na tela ---------- */
-function initReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
-    return;
-  }
-  // pequeno atraso escalonado entre irmãos (cards em grade)
-  items.forEach((el) => {
-    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
-    const i = siblings.indexOf(el);
-    if (siblings.length > 1) el.style.setProperty("--d", `${Math.min(i, 5) * 0.08}s`);
-  });
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("is-visible"); obs.unobserve(en.target); }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  items.forEach((el) => io.observe(el));
-}
-
 /* ---------- FAQ (accordion) ---------- */
 function initAccordion() {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -277,7 +256,6 @@ function initCarousel() {
 renderProducts();
 wireLinks();
 initHeader();
-initReveal();
 initAccordion();
 initCarousel();
 initFloat();

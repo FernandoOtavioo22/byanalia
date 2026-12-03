@@ -61,6 +61,7 @@
       <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
       <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
       <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.45-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.44 9.42zm8.03-17.46A11.3 11.3 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.28l5.68-1.49a11.3 11.3 0 0 0 5.77 1.47h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02z"/></symbol>
     </defs>
@@ -113,7 +114,6 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__text">
-          <p class="eyebrow">BY ANÁLIA <span aria-hidden="true">|</span> MODA FEMININA</p>
           <h1 class="hero__title" id="hero-title">Seu estilo, suas escolhas, <em>sua melhor versão.</em></h1>
           <p class="hero__sub">Looks que combinam com você, acompanham sua rotina e deixam cada momento ainda mais especial. Descubra peças que têm tudo a ver com seu estilo!</p>
           <div class="hero__actions">
@@ -124,7 +124,7 @@
               <span class="btn__wa" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>Falar pelo WhatsApp
             </a>
           </div>
-          <p class="hero__meta"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Atendimento próximo, direto pelo WhatsApp</p>
+          <p class="hero__meta">By Anália <span aria-hidden="true">·</span> Moda feminina</p>
         </div>
 
         <div class="hero__media">
@@ -135,11 +135,6 @@
                  width="900" height="1125" fetchpriority="high"
                  alt="Modelo usando blazer creme em um editorial de moda feminina da By Anália">
           </figure>
-          <figure class="hero__detail" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=420&h=520&q=70"
-                 width="420" height="520" loading="lazy" decoding="async" alt="">
-          </figure>
-          <p class="hero__caption"><span>Nova coleção</span>Elegância leve, estilo autêntico.</p>
         </div>
       </div>
     </section>
@@ -147,16 +142,15 @@
     <!-- ===================== 03 · CATEGORIAS ===================== -->
     <section class="section section--offwhite" id="colecao" aria-labelledby="cat-title">
       <div class="container">
-        <header class="section-head section-head--split reveal">
+        <header class="section-head section-head--split">
           <div>
-            <p class="eyebrow"><span class="eyebrow__num">01</span>Categorias</p>
-            <h2 class="section-title" id="cat-title">Qual look combina com você <em>hoje?</em></h2>
+            <h2 class="section-title" id="cat-title">Qual look combina com você hoje?</h2>
           </div>
           <p class="section-sub">Do casual ao elegante, temos opções para diferentes momentos e estilos. Explore nossas peças e encontre suas próximas favoritas!</p>
         </header>
 
         <ul class="cat-grid">
-          <li class="cat-card reveal">
+          <li class="cat-card">
             <a href="#" data-wa data-wa-category="Vestidos" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
@@ -165,11 +159,11 @@
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Vestidos</h3>
-                <span class="cat-card__cta">Ver peças <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                <span class="cat-card__cta"><span class="sr-only">Ver peças</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </div>
             </a>
           </li>
-          <li class="cat-card reveal">
+          <li class="cat-card">
             <a href="#" data-wa data-wa-category="Conjuntos" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
@@ -178,11 +172,11 @@
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Conjuntos</h3>
-                <span class="cat-card__cta">Ver peças <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                <span class="cat-card__cta"><span class="sr-only">Ver peças</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </div>
             </a>
           </li>
-          <li class="cat-card reveal">
+          <li class="cat-card">
             <a href="#" data-wa data-wa-category="Blusas" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
@@ -191,11 +185,11 @@
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Blusas</h3>
-                <span class="cat-card__cta">Ver peças <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                <span class="cat-card__cta"><span class="sr-only">Ver peças</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </div>
             </a>
           </li>
-          <li class="cat-card reveal">
+          <li class="cat-card">
             <a href="#" data-wa data-wa-category="Novidades" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
@@ -204,13 +198,13 @@
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Novidades</h3>
-                <span class="cat-card__cta">Ver peças <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+                <span class="cat-card__cta"><span class="sr-only">Ver peças</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
               </div>
             </a>
           </li>
         </ul>
 
-        <div class="cat-more reveal">
+        <div class="cat-more">
           <span>Também temos</span>
           <a href="#" data-wa data-wa-category="Calças" class="chip">Calças</a>
           <a href="#" data-wa data-wa-category="Saias" class="chip">Saias</a>
@@ -221,10 +215,9 @@
     <!-- ===================== 04 · PRODUTOS ===================== -->
     <section class="section section--cream" id="destaques" aria-labelledby="prod-title">
       <div class="container">
-        <header class="section-head section-head--split reveal">
+        <header class="section-head section-head--split">
           <div>
-            <p class="eyebrow"><span class="eyebrow__num">02</span>Destaques</p>
-            <h2 class="section-title" id="prod-title">Seus próximos <em>favoritos</em> estão aqui!</h2>
+            <h2 class="section-title" id="prod-title">Seus próximos favoritos estão aqui!</h2>
           </div>
           <p class="section-sub">Selecionamos peças para você renovar o guarda-roupa, criar novas combinações e expressar sua personalidade em cada look.</p>
         </header>
@@ -241,7 +234,7 @@
     <!-- ===================== 05 · SOBRE ===================== -->
     <section class="section section--sand about" id="sobre" aria-labelledby="about-title">
       <div class="container about__grid">
-        <figure class="about__media reveal">
+        <figure class="about__media">
           <img loading="lazy" decoding="async" width="700" height="900"
                src="https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=700&h=900&q=70"
                srcset="https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=500&h=643&q=70 500w, https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=700&h=900&q=70 700w"
@@ -249,9 +242,8 @@
                alt="Mulher jovem usando look em tons de creme, ao ar livre">
         </figure>
 
-        <div class="about__text reveal">
-          <p class="eyebrow"><span class="eyebrow__num">03</span>Sobre a By Anália</p>
-          <h2 class="section-title" id="about-title">Moda que acompanha você em <em>todos os momentos!</em></h2>
+        <div class="about__text">
+          <h2 class="section-title" id="about-title">Moda que acompanha você em todos os momentos!</h2>
           <p>Acreditamos que se vestir bem é também uma forma de expressar quem você é.</p>
           <p>Por isso, buscamos trazer peças que unem estilo, versatilidade e personalidade, para você criar combinações que tenham a sua cara.</p>
           <p>Aqui você encontra novidades, tendências e opções para diferentes ocasiões, sempre com um atendimento próximo e pensado para facilitar sua experiência.</p>
@@ -265,27 +257,26 @@
     <!-- ===================== 06 · DIFERENCIAIS ===================== -->
     <section class="section section--brown" aria-labelledby="dif-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">04</span>Por que a By Anália</p>
-          <h2 class="section-title" id="dif-title">Uma experiência pensada <em>para você.</em></h2>
+        <header class="section-head">
+          <h2 class="section-title" id="dif-title">Uma experiência pensada para você.</h2>
         </header>
         <ul class="dif-grid">
-          <li class="dif reveal">
+          <li class="dif">
             <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-shirt"/></svg></span>
             <h3 class="dif__title">Peças para diferentes estilos</h3>
             <p>Do casual ao elegante, opções para compor looks que combinam com a sua rotina.</p>
           </li>
-          <li class="dif reveal">
+          <li class="dif">
             <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
             <h3 class="dif__title">Novidades e tendências</h3>
             <p>Peças novas chegando com frequência, sempre de olho no que está em alta.</p>
           </li>
-          <li class="dif reveal">
+          <li class="dif">
             <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
             <h3 class="dif__title">Atendimento pelo WhatsApp</h3>
             <p>Converse com a nossa equipe, tire dúvidas e receba sugestões de combinação.</p>
           </li>
-          <li class="dif reveal">
+          <li class="dif">
             <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
             <h3 class="dif__title">Compra descomplicada</h3>
             <p>Escolheu? É só chamar. Confirmamos tudo com você de forma simples e rápida.</p>
@@ -297,28 +288,27 @@
     <!-- ===================== 07 · DEPOIMENTOS ===================== -->
     <section class="section section--offwhite" aria-labelledby="dep-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">05</span>Depoimentos</p>
-          <h2 class="section-title" id="dep-title">A satisfação de nossas clientes é nossa <em>maior inspiração.</em></h2>
+        <header class="section-head">
+          <h2 class="section-title" id="dep-title">A satisfação de nossas clientes é nossa maior inspiração.</h2>
         </header>
 
         <!-- ATENÇÃO: depoimentos de EXEMPLO. Substitua por avaliações reais antes de publicar. -->
         <div class="carousel" data-carousel>
           <ul class="testi-track" data-carousel-track>
-            <li class="testi reveal">
-              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+            <li class="testi">
+              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
               <blockquote class="testi__text">“Amei o atendimento! Me ajudaram a escolher o tamanho certo e o vestido chegou exatamente como eu imaginava.”</blockquote>
               <p class="testi__name">Cliente exemplo 1</p>
               <p class="testi__note">Depoimento demonstrativo</p>
             </li>
-            <li class="testi reveal">
-              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+            <li class="testi">
+              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
               <blockquote class="testi__text">“As peças são lindas e combinam com tudo. Comprar pelo WhatsApp foi super prático e rápido.”</blockquote>
               <p class="testi__name">Cliente exemplo 2</p>
               <p class="testi__note">Depoimento demonstrativo</p>
             </li>
-            <li class="testi reveal">
-              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+            <li class="testi">
+              <div class="stars" role="img" aria-label="Avaliação: 5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div>
               <blockquote class="testi__text">“Sempre encontro novidades por aqui. O conjunto que comprei virou meu look preferido!”</blockquote>
               <p class="testi__name">Cliente exemplo 3</p>
               <p class="testi__note">Depoimento demonstrativo</p>
@@ -340,37 +330,36 @@
     <!-- ===================== 08 · COMO COMPRAR ===================== -->
     <section class="section section--sand" id="como-comprar" aria-labelledby="how-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">06</span>Passo a passo</p>
-          <h2 class="section-title" id="how-title">Comprar na By Anália é <em>simples!</em></h2>
+        <header class="section-head">
+          <h2 class="section-title" id="how-title">Comprar na By&nbsp;Anália é simples!</h2>
         </header>
         <ol class="steps">
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">01</span>
             <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
             <h3 class="step__title">Escolha seu look.</h3>
             <p>Encontre suas peças favoritas no site.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">02</span>
             <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
             <h3 class="step__title">Converse com a gente.</h3>
             <p>Chame nossa equipe pelo WhatsApp.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">03</span>
             <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
             <h3 class="step__title">Confirme seu pedido.</h3>
             <p>Confira tamanhos, valores e disponibilidade.</p>
           </li>
-          <li class="step reveal">
+          <li class="step">
             <span class="step__num">04</span>
             <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
             <h3 class="step__title">Receba sua compra.</h3>
             <p>Combine a entrega ou retirada.</p>
           </li>
         </ol>
-        <div class="center reveal">
+        <div class="center">
           <a href="#" data-wa class="btn btn--wa btn--lg">
             <span class="btn__wa" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>Quero fazer meu pedido!
           </a>
@@ -388,8 +377,7 @@
                sizes="(min-width: 960px) 50vw, 100vw"
                alt="Modelo com chapéu e suéter em tons de creme em fundo escuro">
         </figure>
-        <div class="cta__text reveal">
-          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">07</span>Fale com a gente</p>
+        <div class="cta__text">
           <h2 class="cta__title" id="cta-title">E aí, já escolheu seu <em>favorito?</em></h2>
           <p class="cta__sub">Não deixe para depois! Chame nossa equipe pelo WhatsApp, confira as novidades e encontre peças que combinam com você.</p>
           <a href="#" data-wa class="btn btn--wa-light btn--xl">
@@ -403,14 +391,13 @@
     <!-- ===================== 10 · FAQ ===================== -->
     <section class="section section--cream" id="faq" aria-labelledby="faq-title">
       <div class="container faq__grid">
-        <header class="faq__head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">08</span>FAQ</p>
-          <h2 class="section-title" id="faq-title">Tire suas <em>dúvidas</em></h2>
+        <header class="faq__head">
+          <h2 class="section-title" id="faq-title">Tire suas dúvidas</h2>
           <p class="section-sub">Não encontrou o que procurava? Nossa equipe responde pelo WhatsApp.</p>
           <a href="#" data-wa class="link-arrow">Falar com a equipe <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </header>
 
-        <div class="faq reveal" data-accordion>
+        <div class="faq" data-accordion>
           <div class="faq__item">
             <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">Como faço para comprar?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
             <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden><p>É simples! Escolha suas peças no site, clique no botão do WhatsApp e converse com nossa equipe para consultar disponibilidade e finalizar seu pedido.</p></div>
@@ -480,8 +467,6 @@
         </ul>
       </div>
     </div>
-
-    <div class="footer__wordmark" aria-hidden="true"><img src="img/logo-light.png" width="640" height="196" alt="" loading="lazy" decoding="async"></div>
     <div class="container footer__bottom">
       <p>© 2026 By Anália. Todos os direitos reservados.</p>
       <a href="#" data-privacy>Política de privacidade</a>
