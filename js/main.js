@@ -253,9 +253,69 @@ function initCarousel() {
   });
 }
 
+/* ---------- Movimento: título do hero palavra a palavra + revelações ao rolar ---------- */
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span"); w.className = "word";
+          const inner = document.createElement("span"); inner.className = "word__in";
+          inner.style.setProperty("--i", i++); inner.textContent = part;
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+  };
+  el.setAttribute("aria-label", el.textContent.trim());
+  walk(el);
+  el.querySelectorAll(".word").forEach((w) => w.setAttribute("aria-hidden", "true"));
+}
+
+function initMotion() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const title = document.querySelector(".hero__title");
+  if (title && !reduce) splitWords(title);
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  const groups = [
+    [".cat-card__media, .prod__media, .about__media, .cta__media", "img"],
+    [".section-head, .about__text, .dif, .step, .testi-track, .faq__head, .faq, .cta__text", "up"],
+  ];
+  const targets = [];
+  groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
+    el.dataset.reveal = kind; targets.push(el);
+  }));
+
+  // Só esconde o que ainda está abaixo da dobra: nada visível pisca ao carregar
+  const fold = window.innerHeight;
+  const io = new IntersectionObserver((entries) => {
+    const entering = entries.filter((e) => e.isIntersecting).sort((a, b) =>
+      a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
+    entering.forEach((e, n) => {
+      e.target.style.setProperty("--d", Math.min(n, 3) * 0.09 + "s");
+      e.target.classList.remove("is-pending");
+      io.unobserve(e.target);
+      setTimeout(() => e.target.style.removeProperty("--d"), 1800);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < fold * 0.92) return;
+    el.classList.add("is-pending");
+    io.observe(el);
+  });
+}
+
 renderProducts();
 wireLinks();
 initHeader();
 initAccordion();
 initCarousel();
 initFloat();
+initMotion();
