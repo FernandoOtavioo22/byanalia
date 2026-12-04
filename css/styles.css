@@ -401,20 +401,24 @@ body.menu-open { overflow: hidden; }
   .hero { align-items: center; }
   .hero::after {
     background:
-      linear-gradient(90deg, var(--brown-dark) 33%, rgba(40, 30, 24, .6) 40%, rgba(40, 30, 24, .12) 49%, rgba(40, 30, 24, 0) 56%),
+      linear-gradient(90deg, rgba(40, 30, 24, .55) 0%, rgba(40, 30, 24, .25) 36%, rgba(40, 30, 24, 0) 56%),
       linear-gradient(0deg, rgba(40, 30, 24, .4) 0%, rgba(40, 30, 24, 0) 26%),
       linear-gradient(180deg, rgba(40, 30, 24, .35) 0%, rgba(40, 30, 24, 0) 20%);
   }
-  /* foto à direita, texto sobre o marrom à esquerda */
-  .hero__slides { left: 34%; }
-  .hero__slide img { object-position: 46% 30%; }
-  .hero__text { max-width: 540px; }
+  /* modelo empurrada para a direita; o céu à esquerda recebe o texto */
+  .hero__slide { overflow: hidden; }
+  .hero__slide img { object-position: center 60%; scale: 1.36; translate: 17% 4%; }
+  .hero__text { max-width: 560px; }
   .hero__inner { padding-top: calc(var(--header-h) + 64px); padding-bottom: 48px; display: flex; flex-direction: column; min-height: 100svh; justify-content: flex-end; }
   .hero__text { margin-bottom: auto; margin-top: auto; }
   .hero__title { font-size: clamp(60px, 6.4vw, 100px); }
   .hero__sub { font-size: 18px; margin-top: 26px; }
   .hero__actions { margin-top: 38px; }
   .hero__actions .btn { padding-inline: 26px; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .hero__slide img { scale: 1.5; translate: 22% 6%; }
+  .hero__text { max-width: 470px; }
 }
 
 /* Header transparente enquanto está sobre a foto do topo */
