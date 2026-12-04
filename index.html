@@ -71,7 +71,8 @@
   <header class="header" id="topo">
     <div class="container header__inner">
       <a href="#inicio" class="logo" aria-label="By Anália — voltar ao início">
-        <img src="img/logo.png" width="640" height="196" alt="By Anália">
+        <img class="logo__dark" src="img/logo.png" width="640" height="196" alt="By Anália">
+        <img class="logo__light" src="img/logo-light.png" width="640" height="196" alt="" aria-hidden="true">
       </a>
 
       <nav class="nav" id="menu" aria-label="Menu principal">
@@ -111,30 +112,55 @@
   <main id="conteudo">
 
     <!-- ===================== 02 · HERO ===================== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="container hero__grid">
+    <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+      <div class="hero__slides">
+          <figure class="hero__slide hero__slide--flip">
+            <picture>
+              <source media="(max-width: 767px)" srcset="https://images.unsplash.com/photo-1780302069473-4a828a425267?auto=format&fit=crop&w=600&h=1100&q=72 600w, https://images.unsplash.com/photo-1780302069473-4a828a425267?auto=format&fit=crop&w=1000&h=1830&q=72 1000w" sizes="100vw">
+              <img src="https://images.unsplash.com/photo-1780302069473-4a828a425267?auto=format&fit=crop&w=1600&h=1000&q=72"
+                 srcset="https://images.unsplash.com/photo-1780302069473-4a828a425267?auto=format&fit=crop&w=1600&h=1000&q=72 1600w, https://images.unsplash.com/photo-1780302069473-4a828a425267?auto=format&fit=crop&w=2400&h=1400&q=72 2400w"
+                 sizes="100vw" width="1600" height="1000" fetchpriority="high"
+                 alt="Duas amigas de biquíni em um veleiro sob o céu azul">
+            </picture>
+          </figure>
+          <figure class="hero__slide">
+            <picture>
+              <source media="(max-width: 767px)" srcset="https://images.unsplash.com/photo-1636657156745-338e53598328?auto=format&fit=crop&w=600&h=1100&q=72&crop=focalpoint&fp-x=0.6&fp-y=0.45 600w, https://images.unsplash.com/photo-1636657156745-338e53598328?auto=format&fit=crop&w=1000&h=1830&q=72&crop=focalpoint&fp-x=0.6&fp-y=0.45 1000w" sizes="100vw">
+              <img src="https://images.unsplash.com/photo-1636657156745-338e53598328?auto=format&fit=crop&w=1600&h=1000&q=72"
+                 srcset="https://images.unsplash.com/photo-1636657156745-338e53598328?auto=format&fit=crop&w=1600&h=1000&q=72 1600w, https://images.unsplash.com/photo-1636657156745-338e53598328?auto=format&fit=crop&w=2400&h=1400&q=72 2400w"
+                 sizes="100vw" width="1600" height="1000" fetchpriority="low" decoding="async"
+                 alt="Mulher com conjunto fitness azul claro e jaqueta jeans">
+            </picture>
+          </figure>
+          <figure class="hero__slide hero__slide--right">
+            <picture>
+              <source media="(max-width: 767px)" srcset="https://images.unsplash.com/photo-1582632612749-dc4328a9651b?auto=format&fit=crop&w=600&h=1100&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.88&fp-z=1.5 600w, https://images.unsplash.com/photo-1582632612749-dc4328a9651b?auto=format&fit=crop&w=1000&h=1830&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.88&fp-z=1.5 1000w" sizes="100vw">
+              <img src="https://images.unsplash.com/photo-1582632612749-dc4328a9651b?auto=format&fit=crop&w=1600&h=1000&q=72"
+                 srcset="https://images.unsplash.com/photo-1582632612749-dc4328a9651b?auto=format&fit=crop&w=1600&h=1000&q=72 1600w, https://images.unsplash.com/photo-1582632612749-dc4328a9651b?auto=format&fit=crop&w=2400&h=1400&q=72 2400w"
+                 sizes="100vw" width="1600" height="1000" fetchpriority="low" decoding="async"
+                 alt="Jovem com camiseta listrada e short jeans sob o céu azul">
+            </picture>
+          </figure>
+      </div>
+
+      <div class="container hero__inner">
         <div class="hero__text">
           <h1 class="hero__title" id="hero-title">Seu estilo, suas escolhas, <em>sua melhor versão.</em></h1>
           <p class="hero__sub">Looks que combinam com você, acompanham sua rotina e deixam cada momento ainda mais especial. Descubra peças que têm tudo a ver com seu estilo!</p>
           <div class="hero__actions">
-            <a href="#colecao" class="btn btn--primary btn--lg">Quero conhecer as peças
+            <a href="#colecao" class="btn btn--light btn--lg">Quero conhecer as peças
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
-            <a href="#" data-wa class="btn btn--wa-outline btn--lg">
+            <a href="#" data-wa class="btn btn--ghost-light btn--lg">
               <span class="btn__wa" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>Falar pelo WhatsApp
             </a>
           </div>
-          <p class="hero__meta">By Anália <span aria-hidden="true">·</span> Moda feminina</p>
         </div>
 
-        <div class="hero__media">
-          <figure class="hero__main">
-            <img src="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=900&h=1125&q=75"
-                 srcset="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=640&h=800&q=75 640w, https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=900&h=1125&q=75 900w, https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=1200&h=1500&q=75 1200w"
-                 sizes="(min-width: 960px) 40vw, 100vw"
-                 width="900" height="1125" fetchpriority="high"
-                 alt="Modelo usando blazer creme em um editorial de moda feminina da By Anália">
-          </figure>
+        <div class="hero__tabs" role="group" aria-label="Trocar foto do destaque">
+          <button type="button" class="hero__tab" aria-pressed="true">Moda praia</button>
+          <button type="button" class="hero__tab" aria-pressed="false">Fitness</button>
+          <button type="button" class="hero__tab" aria-pressed="false">Casual</button>
         </div>
       </div>
     </section>
