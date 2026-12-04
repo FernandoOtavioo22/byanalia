@@ -366,7 +366,15 @@ body.menu-open { overflow: hidden; }
   letter-spacing: -.015em;
   color: var(--cream);
 }
-.hero__title em { color: var(--sand); }
+.hero__title em { color: var(--accent, var(--sand)); }
+/* a cor da frase acompanha a foto: cada palavra se dissolve e volta já na cor nova, em onda */
+.hero__title em .word__in { transition: color .45s var(--ease-out) calc(.18s + var(--j, 0) * 90ms); }
+.hero__title em .word.is-tinting { animation: tint-wave .9s var(--ease-out) both; animation-delay: calc(var(--j, 0) * 90ms); }
+@keyframes tint-wave {
+  0%   { opacity: 1; filter: blur(0); transform: none; }
+  38%  { opacity: .2; filter: blur(6px); transform: translateY(-.1em) skewX(-6deg); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
 .hero__sub { margin-top: 18px; color: rgba(247, 242, 234, .88); font-size: 16px; max-width: 470px; }
 .hero__actions { display: grid; gap: 12px; margin-top: 28px; }
 
@@ -379,7 +387,7 @@ body.menu-open { overflow: hidden; }
 }
 .hero__tab::before, .hero__tab::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; }
 .hero__tab::before { background: rgba(247, 242, 234, .3); }
-.hero__tab::after { background: var(--cream); transform: scaleX(0); transform-origin: left; }
+.hero__tab::after { background: var(--accent, var(--cream)); transition: background-color .6s; transform: scaleX(0); transform-origin: left; }
 .hero__tab[aria-pressed="true"] { color: var(--cream); }
 .hero__tab[aria-pressed="true"]::after { transform: none; }
 .hero__tab:hover { color: var(--cream); }
@@ -427,6 +435,8 @@ body.menu-open { overflow: hidden; }
   .hero__slide--sea img { object-position: center 60%; scale: 1.36; translate: 17% 4%; }
   .hero__slide--hat img { object-position: center 60%; scale: 1.1; translate: 5% 0; }
   .hero__slide--dress img { object-position: center 30%; scale: 1.1; translate: 6% 4%; }
+  /* campo claro atrás do texto: véu extra só nesta foto */
+  .hero__slide--dress::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40, 30, 24, .62) 0%, rgba(40, 30, 24, .42) 36%, rgba(40, 30, 24, 0) 58%); }
   .hero__text { max-width: 560px; }
   .hero__inner { padding-top: calc(var(--header-h) + 64px); padding-bottom: 48px; display: flex; flex-direction: column; min-height: 100svh; justify-content: flex-end; }
   .hero__text { margin-bottom: auto; margin-top: auto; }

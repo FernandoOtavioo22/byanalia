@@ -10,8 +10,8 @@ const WHATSAPP_NUMBER = "5584999846608";
 const CONFIG = {
   // Como o número aparece no rodapé. Ex.: "(11) 99999-8888"
   whatsappDisplay: "(84) 99984-6608",
-  // Instagram: usuário sem @. Ex.: "byanaliaa__"
-  instagramUser: "byanaliaa__",
+  // Instagram: usuário sem @. Ex.: "byanaliaa_"
+  instagramUser: "byanaliaa_",
   // Horário de atendimento exibido no rodapé
   hours: "Seg. a sex. · horário a definir",
   // Endereço (deixe "" para esconder a linha do rodapé)
@@ -327,6 +327,7 @@ function initHeroSlides() {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
     tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
+    tint(slides[i].dataset.accent);
     // reinicia a linha de progresso da aba
     bar.classList.remove("is-playing"); void bar.offsetWidth;
     if (timer) bar.classList.add("is-playing");
@@ -339,7 +340,19 @@ function initHeroSlides() {
     bar.classList.add("is-playing");
   };
 
+  // cor de destaque da frase, tirada de cada foto
+  const emWords = [...hero.querySelectorAll(".hero__title em .word")];
+  emWords.forEach((w, k) => w.style.setProperty("--j", k));
+  const tint = (color) => {
+    if (!color) return;
+    hero.style.setProperty("--accent", color);
+    if (reduce) return;
+    emWords.forEach((w) => { w.classList.remove("is-tinting"); void w.offsetWidth; w.classList.add("is-tinting"); });
+  };
+  emWords.forEach((w) => w.addEventListener("animationend", (e) => { if (e.animationName === "tint-wave") w.classList.remove("is-tinting"); }));
+
   slides[0].classList.add("is-active");
+  hero.style.setProperty("--accent", slides[0].dataset.accent);
   tabs.forEach((t, k) => t.addEventListener("click", () => { stop(); show(k); play(); }));
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
   if ("IntersectionObserver" in window) {
