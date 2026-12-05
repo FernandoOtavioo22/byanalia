@@ -12,7 +12,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="By Anália | Moda Feminina">
   <meta property="og:description" content="Moda feminina, looks modernos e peças que combinam com seu estilo. Fale conosco pelo WhatsApp.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=1200&h=630&q=75">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1680666992647-d338bc02496c?auto=format&fit=crop&w=1200&h=630&q=75">
 
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/favicon.png">
@@ -22,10 +22,11 @@
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image"
-        href="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=900&h=1125&q=75"
-        imagesrcset="https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=640&h=800&q=75 640w, https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=900&h=1125&q=75 900w, https://images.unsplash.com/photo-1571513722275-4b41940f54b8?auto=format&fit=crop&w=1200&h=1500&q=75 1200w"
-        imagesizes="(min-width: 960px) 40vw, 100vw">
+  <!-- primeira foto do topo (desktop) -->
+  <link rel="preload" as="image" media="(min-width: 768px)"
+        href="https://images.unsplash.com/photo-1680666992647-d338bc02496c?auto=format&fit=crop&q=74&w=1600"
+        imagesrcset="https://images.unsplash.com/photo-1680666992647-d338bc02496c?auto=format&fit=crop&q=74&w=1600 1600w, https://images.unsplash.com/photo-1680666992647-d338bc02496c?auto=format&fit=crop&q=74&w=2400 2400w"
+        imagesizes="100vw">
 
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js");</script>
@@ -79,7 +80,7 @@
         <ul class="nav__list">
           <li><a href="#inicio" class="nav__link">Início</a></li>
           <li><a href="#colecao" class="nav__link">Coleção</a></li>
-          <li><a href="#sobre" class="nav__link">Sobre nós</a></li>
+          <li><a href="#provador" class="nav__link">Tamanhos</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
         </ul>
         <div class="nav__mobile-extra">
@@ -180,8 +181,8 @@
             <a href="#" data-wa data-wa-category="Vestidos" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
-                     src="https://images.unsplash.com/photo-1617922001439-4a2e6562f328?auto=format&fit=crop&w=600&h=800&q=70"
-                     alt="Mulher usando vestido branco e chapéu de palha">
+                     src="https://images.unsplash.com/photo-1565462905097-5e701c31dcfb?auto=format&fit=crop&w=600&h=800&q=70"
+                     alt="Mulher de costas girando um vestido branco rodado">
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Vestidos</h3>
@@ -193,8 +194,8 @@
             <a href="#" data-wa data-wa-category="Conjuntos" class="cat-card__link">
               <div class="cat-card__media">
                 <img loading="lazy" decoding="async" width="600" height="800"
-                     src="https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=600&h=800&q=70"
-                     alt="Mulher usando conjunto de alfaiataria escuro">
+                     src="https://images.unsplash.com/photo-1605773515618-ec73e820d226?auto=format&fit=crop&w=600&h=800&q=70"
+                     alt="Mulher de costas usando conjunto creme de camisa e calça">
               </div>
               <div class="cat-card__body">
                 <h3 class="cat-card__title">Conjuntos</h3>
@@ -257,25 +258,69 @@
       </div>
     </section>
 
-    <!-- ===================== 05 · SOBRE ===================== -->
-    <section class="section section--sand about" id="sobre" aria-labelledby="about-title">
-      <div class="container about__grid">
-        <figure class="about__media">
-          <img loading="lazy" decoding="async" width="700" height="900"
-               src="https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=700&h=900&q=70"
-               srcset="https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=500&h=643&q=70 500w, https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?auto=format&fit=crop&w=700&h=900&q=70 700w"
-               sizes="(min-width: 960px) 40vw, 90vw"
-               alt="Mulher jovem usando look em tons de creme, ao ar livre">
-        </figure>
+    <!-- ===================== 05 · PROVADOR (guia de tamanhos) ===================== -->
+    <section class="section section--sand fit" id="provador" aria-labelledby="fit-title">
+      <div class="container fit__grid">
+        <div class="fit__intro">
+          <h2 class="section-title" id="fit-title">Qual é o <em>seu</em> tamanho?</h2>
+          <p class="fit__lead">Pegue uma fita métrica, meça busto, cintura e quadril e arraste as barras. A gente compara com a nossa tabela e sugere o seu tamanho.</p>
+          <ol class="fit__steps">
+            <li><span><strong>Busto</strong> na parte mais cheia, com a fita reta nas costas.</span></li>
+            <li><span><strong>Cintura</strong> na parte mais fina, sem apertar.</span></li>
+            <li><span><strong>Quadril</strong> na parte mais larga, com os pés juntos.</span></li>
+          </ol>
+        </div>
 
-        <div class="about__text">
-          <h2 class="section-title" id="about-title">Moda que acompanha você em todos os momentos!</h2>
-          <p>Acreditamos que se vestir bem é também uma forma de expressar quem você é.</p>
-          <p>Por isso, buscamos trazer peças que unem estilo, versatilidade e personalidade, para você criar combinações que tenham a sua cara.</p>
-          <p>Aqui você encontra novidades, tendências e opções para diferentes ocasiões, sempre com um atendimento próximo e pensado para facilitar sua experiência.</p>
-          <a href="#colecao" class="btn btn--primary">Conheça nossa coleção
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </a>
+        <div class="fit__panel" data-fit-panel>
+          <div class="fit__top">
+            <div class="fit__fields">
+              <div class="fit__field">
+                <div class="fit__label-row">
+                  <label class="fit__label" for="fit-busto">Busto</label>
+                  <output class="fit__value" for="fit-busto" data-fit-out="busto">92 cm</output>
+                </div>
+                <input class="fit__range" type="range" id="fit-busto" data-fit="busto" min="70" max="120" step="1" value="92">
+              </div>
+              <div class="fit__field">
+                <div class="fit__label-row">
+                  <label class="fit__label" for="fit-cintura">Cintura</label>
+                  <output class="fit__value" for="fit-cintura" data-fit-out="cintura">74 cm</output>
+                </div>
+                <input class="fit__range" type="range" id="fit-cintura" data-fit="cintura" min="55" max="100" step="1" value="74">
+              </div>
+              <div class="fit__field">
+                <div class="fit__label-row">
+                  <label class="fit__label" for="fit-quadril">Quadril</label>
+                  <output class="fit__value" for="fit-quadril" data-fit-out="quadril">100 cm</output>
+                </div>
+                <input class="fit__range" type="range" id="fit-quadril" data-fit="quadril" min="80" max="125" step="1" value="100">
+              </div>
+            </div>
+
+            <div class="fit__result" aria-live="polite">
+              <p class="fit__eyebrow">Sugestão</p>
+              <p class="fit__size" data-fit-size>M</p>
+              <p class="fit__why" data-fit-why>Pela maior medida (quadril). Entre dois tamanhos, prefira o maior em peças sem elasticidade.</p>
+              <a href="#" class="btn btn--primary fit__cta" data-fit-cta target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span data-fit-cta-label>Ver peças no M</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="fit__table-wrap">
+            <table class="fit__table">
+              <caption>Tabela de medidas da By Anália (em cm)</caption>
+              <thead><tr><th scope="col">Tam.</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead>
+              <tbody>
+                <tr data-fit-row="PP"><th scope="row">PP</th><td>78–84</td><td>60–66</td><td>86–92</td></tr>
+                <tr data-fit-row="P"><th scope="row">P</th><td>85–88</td><td>67–70</td><td>93–96</td></tr>
+                <tr data-fit-row="M"><th scope="row">M</th><td>89–94</td><td>71–76</td><td>97–102</td></tr>
+                <tr data-fit-row="G"><th scope="row">G</th><td>95–100</td><td>77–82</td><td>103–108</td></tr>
+                <tr data-fit-row="GG"><th scope="row">GG</th><td>101–108</td><td>83–90</td><td>109–116</td></tr>
+              </tbody>
+            </table>
+            <p class="fit__note">Medidas de referência. Cada modelo veste de um jeito, então confirme com a gente pelo WhatsApp antes de fechar.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -398,10 +443,10 @@
       <div class="cta__grid">
         <figure class="cta__media">
           <img loading="lazy" decoding="async" width="800" height="1000"
-               src="https://images.unsplash.com/photo-1611042553365-9b101441c135?auto=format&fit=crop&w=800&h=1000&q=70"
-               srcset="https://images.unsplash.com/photo-1611042553365-9b101441c135?auto=format&fit=crop&w=600&h=750&q=70 600w, https://images.unsplash.com/photo-1611042553365-9b101441c135?auto=format&fit=crop&w=800&h=1000&q=70 800w"
+               src="https://images.unsplash.com/photo-1761068143552-76277be610e9?auto=format&fit=crop&w=800&h=1000&q=70"
+               srcset="https://images.unsplash.com/photo-1761068143552-76277be610e9?auto=format&fit=crop&w=600&h=750&q=70 600w, https://images.unsplash.com/photo-1761068143552-76277be610e9?auto=format&fit=crop&w=800&h=1000&q=70 800w"
                sizes="(min-width: 960px) 50vw, 100vw"
-               alt="Modelo com chapéu e suéter em tons de creme em fundo escuro">
+               alt="Mulher de costas com chapéu e suéter creme diante de um lago ao entardecer">
         </figure>
         <div class="cta__text">
           <h2 class="cta__title" id="cta-title">E aí, já escolheu seu <em>favorito?</em></h2>
@@ -477,7 +522,7 @@
         <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#colecao">Coleção</a></li>
-          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#provador">Guia de tamanhos</a></li>
           <li><a href="#como-comprar">Como comprar</a></li>
           <li><a href="#faq">Dúvidas frequentes</a></li>
         </ul>

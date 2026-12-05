@@ -324,8 +324,8 @@ function initMotion() {
   if (reduce || !("IntersectionObserver" in window)) return;
 
   const groups = [
-    [".cat-card__media, .prod__media, .about__media, .cta__media", "img"],
-    [".section-head, .about__text, .dif, .step, .testi-track, .faq__head, .faq, .cta__text", "up"],
+    [".cat-card__media, .prod__media, .cta__media", "img"],
+    [".section-head, .fit__intro, .fit__panel, .dif, .step, .testi-track, .faq__head, .faq, .cta__text", "up"],
   ];
   const targets = [];
   groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
@@ -401,6 +401,64 @@ function initHeroSlides() {
   play();
 }
 
+/* ---------- Provador: sugere o tamanho a partir de busto, cintura e quadril ---------- */
+// faixas em cm (mín., máx.) de cada tamanho — mesma tabela mostrada no site
+const SIZE_TABLE = [
+  { size: "PP", busto: [78, 84],   cintura: [60, 66], quadril: [86, 92] },
+  { size: "P",  busto: [85, 88],   cintura: [67, 70], quadril: [93, 96] },
+  { size: "M",  busto: [89, 94],   cintura: [71, 76], quadril: [97, 102] },
+  { size: "G",  busto: [95, 100],  cintura: [77, 82], quadril: [103, 108] },
+  { size: "GG", busto: [101, 108], cintura: [83, 90], quadril: [109, 116] },
+];
+function initFit() {
+  const panel = document.querySelector("[data-fit-panel]");
+  if (!panel) return;
+  const inputs = [...panel.querySelectorAll("[data-fit]")];
+  const sizeEl = panel.querySelector("[data-fit-size]");
+  const whyEl = panel.querySelector("[data-fit-why]");
+  const cta = panel.querySelector("[data-fit-cta]");
+  const ctaLabel = panel.querySelector("[data-fit-cta-label]");
+  const rows = [...panel.querySelectorAll("[data-fit-row]")];
+  const names = { busto: "busto", cintura: "cintura", quadril: "quadril" };
+
+  // índice do tamanho para uma medida: o primeiro cujo máximo comporta o valor
+  const indexFor = (key, v) => {
+    const k = SIZE_TABLE.findIndex((s) => v <= s[key][1]);
+    return k === -1 ? SIZE_TABLE.length - 1 : k;
+  };
+  let last = "";
+  const update = () => {
+    const vals = {};
+    inputs.forEach((i) => {
+      vals[i.dataset.fit] = Number(i.value);
+      const pct = ((i.value - i.min) / (i.max - i.min)) * 100;
+      i.style.setProperty("--fill", pct + "%");
+      panel.querySelector(`[data-fit-out="${i.dataset.fit}"]`).textContent = i.value + " cm";
+    });
+    const idx = Object.fromEntries(Object.keys(vals).map((k) => [k, indexFor(k, vals[k])]));
+    const top = Math.max(...Object.values(idx));
+    const size = SIZE_TABLE[top].size;
+    const deciders = Object.keys(idx).filter((k) => idx[k] === top);
+    const over = Object.keys(vals).some((k) => vals[k] > SIZE_TABLE[SIZE_TABLE.length - 1][k][1]);
+
+    whyEl.textContent = over
+      ? "Uma das medidas passa da nossa tabela. Fale com a gente: ajudamos a escolher a peça certa."
+      : deciders.length === 3
+        ? `Suas três medidas caem no ${size}.`
+        : `Pela maior medida (${deciders.map((k) => names[k]).join(" e ")}). Entre dois tamanhos, prefira o maior em peças sem elasticidade.`;
+    if (size !== last) {
+      sizeEl.textContent = size;
+      sizeEl.classList.remove("is-changing"); void sizeEl.offsetWidth; sizeEl.classList.add("is-changing");
+      rows.forEach((r) => r.classList.toggle("is-match", r.dataset.fitRow === size));
+      ctaLabel.textContent = `Ver peças no ${size}`;
+      last = size;
+    }
+    cta.href = waLink(`Olá! Usei o provador do site da By Anália: busto ${vals.busto} cm, cintura ${vals.cintura} cm e quadril ${vals.quadril} cm. O tamanho sugerido foi ${size}. Quais peças vocês têm nesse tamanho?`);
+  };
+  inputs.forEach((i) => i.addEventListener("input", update));
+  update();
+}
+
 renderProducts();
 wireLinks();
 initHeader();
@@ -408,4 +466,5 @@ initAccordion();
 initCarousel();
 initFloat();
 initMotion();
+initFit();
 initHeroSlides();

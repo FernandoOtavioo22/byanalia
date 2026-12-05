@@ -99,7 +99,7 @@ figure { margin: 0; }
 .center { text-align: center; }
 
 /* Tratamento de cor único para todas as fotos: aquece e suaviza, deixando o conjunto coerente */
-.hero img, .cat-card__media img, .prod__media img, .about__media img, .cta__media img {
+.hero img, .cat-card__media img, .prod__media img, .cta__media img {
   filter: saturate(.86) sepia(.06) contrast(.98);
 }
 
@@ -587,23 +587,90 @@ body:not(.menu-open) .header:not(.is-scrolled) .header__cta .btn__wa { backgroun
 }
 
 /* =========================================================
-   05 · SOBRE
+   05 · PROVADOR — guia de tamanhos interativo
    ========================================================= */
-.about__grid { display: grid; gap: 48px; align-items: center; }
-.about__media { position: relative; }
-.about__media img {
-  position: relative; z-index: 1;
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-  border-radius: var(--radius-lg); background: var(--photo-bg);
+.fit__grid { display: grid; gap: 40px; }
+.fit .section-title em { font-style: italic; color: var(--accent-ink); }
+.fit__lead { margin-top: 20px; color: var(--text-soft); max-width: 460px; }
+.fit__steps { margin-top: 28px; display: grid; gap: 14px; counter-reset: fit; max-width: 460px; }
+.fit__steps li { counter-increment: fit; display: grid; grid-template-columns: 32px 1fr; color: var(--text-soft); font-size: 15px; }
+.fit__steps li::before {
+  content: counter(fit, lower-roman) "."; font-family: var(--font-serif); font-style: italic;
+  font-size: 19px; line-height: 1.2; color: var(--brown-light);
 }
-.about__text p { color: var(--text-soft); margin-top: 18px; }
-.about__text .btn { margin-top: 36px; }
+.fit__steps strong { color: var(--brown-dark); font-weight: 600; }
 
-@media (min-width: 960px) {
-  .about__grid { grid-template-columns: 5fr 6fr; gap: 120px; }
-  .about__media { margin-right: 0; }
-  .about__text { max-width: 540px; }
-  .about__text p { font-size: 17px; }
+.fit__panel { background: var(--cream); border-radius: var(--radius-lg); padding: 28px 20px; }
+.fit__top { display: grid; gap: 32px; }
+.fit__fields { display: grid; gap: 26px; }
+.fit__label-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.fit__label { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--brown-dark); }
+.fit__value { font-family: var(--font-serif); font-size: 24px; line-height: 1; color: var(--brown-dark); font-variant-numeric: lining-nums tabular-nums; }
+
+/* barra: linha fina; a parte preenchida acompanha o valor (--fill vem do JS) */
+.fit__range {
+  -webkit-appearance: none; appearance: none; display: block;
+  width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0;
+  --fill: 50%;
+}
+.fit__range::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--brown-dark) var(--fill), var(--line-strong) var(--fill));
+}
+.fit__range::-moz-range-track { height: 2px; border-radius: 2px; background: var(--line-strong); }
+.fit__range::-moz-range-progress { height: 2px; background: var(--brown-dark); }
+.fit__range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; margin-top: -9px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--brown); border: 4px solid var(--cream); box-shadow: 0 0 0 1px var(--brown);
+  transition: transform .2s var(--ease);
+}
+.fit__range::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--brown); border: 4px solid var(--cream); box-shadow: 0 0 0 1px var(--brown);
+}
+.fit__range:active::-webkit-slider-thumb { transform: scale(1.18); }
+.fit__range:focus-visible { outline: none; }
+.fit__range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--brown), 0 0 0 6px rgba(89, 68, 56, .2); }
+.fit__range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--brown), 0 0 0 6px rgba(89, 68, 56, .2); }
+
+.fit__result { border-top: 1px solid var(--line); padding-top: 28px; }
+.fit__eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--accent-ink); }
+.fit__size {
+  font-family: var(--font-serif); font-style: italic; font-weight: 500;
+  font-size: 104px; line-height: .9; margin: 10px 0 14px; color: var(--brown);
+}
+.fit__size.is-changing { animation: fit-swap .55s var(--ease-out); }
+@keyframes fit-swap {
+  0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.fit__why { color: var(--text-soft); font-size: 14.5px; max-width: 320px; }
+.fit__cta { margin-top: 24px; }
+
+.fit__table-wrap { margin-top: 36px; }
+.fit__table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: lining-nums tabular-nums; }
+.fit__table caption { caption-side: top; text-align: left; font-size: 13px; color: var(--text-soft); margin-bottom: 14px; }
+.fit__table th, .fit__table td { text-align: left; padding: 13px 8px; border-bottom: 1px solid var(--line); }
+.fit__table thead th { font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--brown-dark); padding-top: 0; }
+.fit__table tbody th { font-weight: 600; color: var(--brown-dark); }
+.fit__table td { color: var(--text-soft); }
+.fit__table tbody tr { transition: background-color .35s var(--ease); }
+.fit__table tr.is-match { background: var(--sand); }
+.fit__table tr.is-match th { color: var(--brown); font-family: var(--font-serif); font-style: italic; font-size: 18px; }
+.fit__table tr.is-match td { color: var(--brown-dark); font-weight: 500; }
+.fit__note { margin-top: 14px; font-size: 12.5px; color: var(--text-soft); }
+
+@media (min-width: 768px) {
+  .fit__panel { padding: 44px; }
+  .fit__top { grid-template-columns: 1.15fr 1fr; gap: 44px; }
+  .fit__result { border-top: 0; padding-top: 0; border-left: 1px solid var(--line); padding-left: 36px; }
+  .fit__table th, .fit__table td { padding: 14px 12px; }
+}
+@media (min-width: 1100px) {
+  .fit__grid { grid-template-columns: 4fr 7fr; gap: 72px; align-items: start; }
+  .fit__intro { position: sticky; top: calc(var(--header-h) + 40px); }
+  .fit__lead { font-size: 17px; }
 }
 
 /* =========================================================
