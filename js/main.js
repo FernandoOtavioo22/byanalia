@@ -29,21 +29,20 @@ const CONFIG = {
 };
 
 /* ---------------------------------------------------------
-   PRODUTOS EM DESTAQUE (conteúdo DEMONSTRATIVO)
+   PRODUTOS EM DESTAQUE
+   - front / back: foto de frente e de costas (caminho local, ex.: "img/produtos/peca-frente.webp")
    - price: texto livre. Ex.: "R$ 189,90". Use "Sob consulta" se preferir não mostrar.
-   - sizes: tamanhos de exemplo — ajuste conforme o estoque real.
+   - sizes: lista de tamanhos, ex.: ["P", "M", "G"]. Deixe [] para não mostrar.
    - badge: etiqueta opcional ("Novo", "Favorito"...) ou "" para nenhuma.
-   - image: ID da foto (Unsplash) ou caminho local, ex.: "img/vestido.jpg"
    --------------------------------------------------------- */
+const P = "img/produtos/";
 const PRODUCTS = [
-  { name: "Vestido Chemise Jeans",     price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",           image: "1591369822096-ffd140ec948f", alt: "Vestido chemise jeans com botões" },
-  { name: "Calça Alfaiataria Rosé",    price: "Sob consulta", sizes: ["36", "38", "40", "42"], badge: "",       image: "1594633312681-425c7b97ccd1", alt: "Calça de alfaiataria rosé com blusa off-white" },
-  { name: "Camisa Off-White",          price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1581338834647-b0fb40704e21", alt: "Mulher usando camisa off-white e calça jeans" },
-  { name: "Suéter de Tricô Creme",     price: "Sob consulta", sizes: ["Único"],             badge: "",       image: "1574201635302-388dd92a4c3f", alt: "Suéter de tricô na cor creme" },
-  { name: "Saia Evasê Preta",          price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1583496661160-fb5886a0aaaa", alt: "Saia evasê preta com camisa xadrez" },
-  { name: "Calça Jeans Reta",          price: "Sob consulta", sizes: ["36", "38", "40", "42"], badge: "",       image: "1598554747436-c9293d6a588f", alt: "Look com t-shirt branca e calça jeans reta" },
-  { name: "Kimono de Crochê",          price: "Sob consulta", sizes: ["Único"],             badge: "",           image: "1434389677669-e08b4cac3105", alt: "Kimono de crochê na cor areia" },
-  { name: "Sobretudo Camel",           price: "Sob consulta", sizes: ["P", "M", "G"],       badge: "",         image: "1619086303291-0ef7699e4b31", alt: "Mulher usando sobretudo camel e calça branca" },
+  { name: "Macacão Cinto",  price: "Sob consulta", sizes: [], badge: "", front: P + "macacao-cinto-frente.webp",  back: P + "macacao-cinto-costas.webp",  alt: "Macacão rosa com decote transpassado e cinto com fivela dourada" },
+  { name: "Macacão Lua",    price: "Sob consulta", sizes: [], badge: "", front: P + "macacao-lua-frente.webp",    back: P + "macacao-lua-costas.webp",    alt: "Macacão vermelho de um ombro só com recorte vazado na cintura" },
+  { name: "Vestido Aline",  price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-aline-frente.webp",  back: P + "vestido-aline-costas.webp",  alt: "Vestido vermelho curto, gola alta e saia evasê" },
+  { name: "Vestido Brisa",  price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-brisa-frente.jpg",   back: P + "vestido-brisa-costas.jpg",   alt: "Vestido off-white de um ombro só com saia balonê" },
+  { name: "Vestido Elis",   price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-elis-frente.webp",   back: P + "vestido-elis-costas.jpg",    alt: "Vestido branco ombro a ombro com babado" },
+  { name: "Short Saia",     price: "Sob consulta", sizes: [], badge: "", front: P + "short-saia-frente.jpg",      back: P + "short-saia-costas.jpg",      alt: "Short saia off-white com cintura alta, usado com blusa frente única vermelha" },
 ];
 
 /* =========================================================
@@ -70,29 +69,34 @@ const escapeHtml = (s) =>
 
 document.documentElement.classList.add("js");
 
-/* ---------- Produtos ---------- */
+/* ---------- Produtos: cada card mostra a frente e, ao trocar, as costas ---------- */
 function renderProducts() {
   const grid = document.getElementById("product-grid");
   if (!grid) return;
 
-  grid.innerHTML = PRODUCTS.map((p) => {
+  grid.innerHTML = PRODUCTS.map((p, k) => {
     const name = escapeHtml(p.name);
+    const alt = escapeHtml(p.alt || p.name);
+    const hasBack = Boolean(p.back);
     return `
       <li class="prod">
         <div class="prod__media">
-          <img loading="lazy" decoding="async" width="600" height="800"
-               src="${imgUrl(p.image, 600, 800)}"
-               srcset="${imgUrl(p.image, 400, 533)} 400w, ${imgUrl(p.image, 600, 800)} 600w"
-               sizes="(min-width: 1100px) 22vw, (min-width: 768px) 30vw, 46vw"
-               alt="${escapeHtml(p.alt || p.name)}">
+          <img class="prod__img prod__img--front" loading="lazy" decoding="async" width="600" height="800"
+               src="${escapeHtml(p.front)}" alt="${alt}, vista de frente">
+          ${hasBack ? `<div class="prod__back"><img class="prod__img prod__img--back" loading="lazy" decoding="async" width="600" height="800"
+               src="${escapeHtml(p.back)}" alt="${alt}, vista de costas"></div>` : ""}
           ${p.badge ? `<span class="prod__badge">${escapeHtml(p.badge)}</span>` : ""}
+          ${hasBack ? `<div class="prod__views" role="group" aria-label="Ver ${name} de frente ou de costas">
+            <button type="button" class="prod__view" data-view="front" aria-pressed="true">Frente</button>
+            <button type="button" class="prod__view" data-view="back" aria-pressed="false">Costas</button>
+          </div>` : ""}
         </div>
         <div class="prod__body">
           <div class="prod__row">
             <h3 class="prod__name">${name}</h3>
             <p class="prod__price">${escapeHtml(p.price)}</p>
           </div>
-          <p class="prod__sizes"><span class="sr-only">Tamanhos: </span>${p.sizes.map(escapeHtml).join("<span aria-hidden=\"true\"> · </span>")}</p>
+          ${p.sizes && p.sizes.length ? `<p class="prod__sizes"><span class="sr-only">Tamanhos: </span>${p.sizes.map(escapeHtml).join("<span aria-hidden=\"true\"> · </span>")}</p>` : ""}
           <a class="prod__btn" href="${waLink(CONFIG.messages.product(p.name))}"
              target="_blank" rel="noopener" aria-label="Quero essa peça: ${name} (abre o WhatsApp)">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero essa peça!
@@ -103,8 +107,44 @@ function renderProducts() {
 
   const note = document.createElement("p");
   note.className = "demo-note";
-  note.textContent = "Fotos, valores e tamanhos ilustrativos. Consulte a disponibilidade pelo WhatsApp.";
+  note.textContent = "Tamanhos, cores e valores sob consulta. Fale com a gente pelo WhatsApp.";
   grid.after(note);
+
+  initProductViews(grid);
+}
+
+/* Frente / costas: botões (todo dispositivo), passar o mouse (desktop) e deslizar (celular) */
+function initProductViews(grid) {
+  const setView = async (card, view) => {
+    card.querySelectorAll(".prod__view").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    // só abre a cortina quando a foto de costas já carregou
+    const back = card.querySelector(".prod__img--back");
+    if (view === "back" && !back.complete) { back.loading = "eager"; try { await back.decode(); } catch (e) {} }
+    card.classList.toggle("is-back", card.querySelector("[data-view=back]").getAttribute("aria-pressed") === "true");
+  };
+  grid.querySelectorAll(".prod").forEach((card) => {
+    const media = card.querySelector(".prod__media");
+    if (!card.querySelector(".prod__img--back")) return;
+    card.querySelectorAll(".prod__view").forEach((b) => b.addEventListener("click", () => setView(card, b.dataset.view)));
+
+    // desktop: ao passar o mouse mostra as costas; ao sair, volta para a vista escolhida
+    let chosen = "front";
+    card.querySelectorAll(".prod__view").forEach((b) => b.addEventListener("click", () => (chosen = b.dataset.view)));
+    media.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") setView(card, "back"); });
+    media.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") setView(card, chosen); });
+
+    // celular: deslizar para o lado troca a vista
+    let x0 = null, y0 = 0;
+    media.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    media.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      chosen = dx < 0 ? "back" : "front";
+      setView(card, chosen);
+    });
+  });
 }
 
 /* ---------- Links do WhatsApp / Instagram / dados do rodapé ---------- */
