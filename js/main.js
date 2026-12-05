@@ -357,8 +357,6 @@ function initHeroSlides() {
   const hero = document.querySelector("[data-hero]");
   if (!hero) return;
   const slides = [...hero.querySelectorAll(".hero__slide")];
-  const tabs = [...hero.querySelectorAll(".hero__tab")];
-  const bar = hero.querySelector(".hero__tabs");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const MS = 6500;
   let i = 0, timer = null, visible = true;
@@ -366,18 +364,12 @@ function initHeroSlides() {
   const show = (n) => {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
-    tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
     tint(slides[i].dataset.accent);
-    // reinicia a linha de progresso da aba
-    bar.classList.remove("is-playing"); void bar.offsetWidth;
-    if (timer) bar.classList.add("is-playing");
   };
-  const stop = () => { clearInterval(timer); timer = null; bar.classList.remove("is-playing"); };
+  const stop = () => { clearInterval(timer); timer = null; };
   const play = () => {
     if (reduce || timer || !visible || document.hidden) return;
-    bar.style.setProperty("--slide-ms", MS + "ms");
     timer = setInterval(() => show(i + 1), MS);
-    bar.classList.add("is-playing");
   };
 
   // cor de destaque da frase, tirada de cada foto
@@ -393,7 +385,6 @@ function initHeroSlides() {
 
   slides[0].classList.add("is-active");
   hero.style.setProperty("--accent", slides[0].dataset.accent);
-  tabs.forEach((t, k) => t.addEventListener("click", () => { stop(); show(k); play(); }));
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : stop(); }).observe(hero);
