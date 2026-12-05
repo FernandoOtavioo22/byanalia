@@ -325,7 +325,7 @@ function initMotion() {
 
   const groups = [
     [".cat-card__media, .prod__media, .cta__media", "img"],
-    [".section-head, .fit__intro, .fit__panel, .dif, .step, .testi-track, .faq__head, .faq, .cta__text", "up"],
+    [".section-head, .fit__intro, .fit__panel, .dif, .step, .first__text, .faq__head, .faq, .cta__text", "up"],
   ];
   const targets = [];
   groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
@@ -459,6 +459,20 @@ function initFit() {
   update();
 }
 
+/* ---------- Primeiras clientes: botão do WhatsApp e etiqueta que balança ao aparecer ---------- */
+function initFirst() {
+  const cta = document.querySelector("[data-first-cta]");
+  if (cta) {
+    cta.href = waLink("Olá! Quero ser uma das primeiras clientes da By Anália e receber as novidades em primeira mão.");
+    cta.target = "_blank"; cta.rel = "noopener";
+  }
+  const art = document.querySelector(".first__art");
+  if (!art) return;
+  if (!("IntersectionObserver" in window)) { art.classList.add("is-in"); return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { art.classList.add("is-in"); io.disconnect(); } }, { threshold: 0.4 });
+  io.observe(art);
+}
+
 renderProducts();
 wireLinks();
 initHeader();
@@ -467,4 +481,5 @@ initCarousel();
 initFloat();
 initMotion();
 initFit();
+initFirst();
 initHeroSlides();
