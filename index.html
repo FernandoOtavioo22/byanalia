@@ -319,34 +319,44 @@
       </div>
     </section>
 
-    <!-- ===================== 06 · DIFERENCIAIS ===================== -->
-    <section class="section section--brown" aria-labelledby="dif-title">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title" id="dif-title">Uma experiência pensada para você.</h2>
-        </header>
-        <ul class="dif-grid">
-          <li class="dif">
-            <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-shirt"/></svg></span>
-            <h3 class="dif__title">Peças para diferentes estilos</h3>
-            <p>Do casual ao elegante, opções para compor looks que combinam com a sua rotina.</p>
-          </li>
-          <li class="dif">
-            <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
-            <h3 class="dif__title">Novidades e tendências</h3>
-            <p>Peças novas chegando com frequência, sempre de olho no que está em alta.</p>
-          </li>
-          <li class="dif">
-            <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
-            <h3 class="dif__title">Atendimento pelo WhatsApp</h3>
-            <p>Converse com a nossa equipe, tire dúvidas e receba sugestões de combinação.</p>
-          </li>
-          <li class="dif">
-            <span class="dif__icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
-            <h3 class="dif__title">Compra descomplicada</h3>
-            <p>Escolheu? É só chamar. Confirmamos tudo com você de forma simples e rápida.</p>
-          </li>
-        </ul>
+    <!-- ===================== 06 · COMO COMPRAR (conversa animada) ===================== -->
+    <section class="section section--brown chat" id="como-comprar" aria-labelledby="how-title" data-chat>
+      <div class="container chat__grid">
+        <div class="chat__text">
+          <h2 class="section-title" id="how-title">Do WhatsApp para o seu <em>guarda-roupa</em>.</h2>
+          <p class="chat__lead">Sem carrinho, sem cadastro: é uma conversa. Veja como funciona.</p>
+          <ol class="chat__steps">
+            <li class="chat__step" data-step-label="1"><span class="chat__num">01</span><div><h3>Escolha</h3><p>Encontre a peça aqui no site e toque em “Quero essa peça!”.</p></div></li>
+            <li class="chat__step" data-step-label="2"><span class="chat__num">02</span><div><h3>Converse</h3><p>A gente confirma tamanho, valor e disponibilidade, e manda mais fotos se você quiser.</p></div></li>
+            <li class="chat__step" data-step-label="3"><span class="chat__num">03</span><div><h3>Receba</h3><p>Combinamos pagamento e entrega ou retirada, do jeito que for melhor pra você.</p></div></li>
+          </ol>
+          <a href="#" data-wa class="btn btn--light btn--lg chat__cta">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero fazer meu pedido!
+          </a>
+        </div>
+
+        <div class="chat__phone-wrap">
+          <div class="phone" role="img" aria-label="Exemplo de conversa: a cliente pergunta se o Vestido Aline tem no tamanho M, a loja confirma, manda a foto de costas e combina pagamento e entrega.">
+            <div class="phone__screen" aria-hidden="true">
+              <div class="phone__bar">
+                <span class="phone__avatar"><img src="img/favicon.png" width="64" height="64" alt=""></span>
+                <span class="phone__who"><strong>By Anália</strong><small data-chat-status>online</small></span>
+              </div>
+              <div class="phone__chat" data-chat-list>
+                <div class="msg msg--me" data-step="1"><p>Oi! Vi o Vestido Aline no site 😍 Tem no M?</p><span class="msg__time">14:02 <span class="msg__ticks">✓✓</span></span></div>
+                <div class="msg msg--shop" data-step="2"><p>Oi! Tem sim 🥰 Olha ele de costas pra você ver o caimento:</p><span class="msg__time">14:03</span></div>
+                <div class="msg msg--shop msg--img" data-step="2"><img src="img/produtos/vestido-aline-costas.webp" width="300" height="400" alt="" decoding="async"><span class="msg__time">14:03</span></div>
+                <div class="msg msg--me" data-step="3"><p>Amei! E como fica o pagamento e a entrega?</p><span class="msg__time">14:05 <span class="msg__ticks">✓✓</span></span></div>
+                <div class="msg msg--shop" data-step="3"><p>Te passo as opções agora e a gente combina entrega ou retirada, do jeito melhor pra você ✨</p><span class="msg__time">14:05</span></div>
+                <div class="msg msg--me" data-step="3"><p>Fechado! 🛍️</p><span class="msg__time">14:06 <span class="msg__ticks">✓✓</span></span></div>
+                <div class="msg msg--shop msg--typing" data-chat-typing><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="chat__replay" data-chat-replay hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>Ver a conversa de novo
+          </button>
+        </div>
       </div>
     </section>
 
@@ -388,47 +398,7 @@
       </div>
     </section>
 
-    <!-- ===================== 08 · COMO COMPRAR ===================== -->
-    <section class="section section--sand" id="como-comprar" aria-labelledby="how-title">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title" id="how-title">Comprar na By&nbsp;Anália é simples!</h2>
-        </header>
-        <ol class="steps">
-          <li class="step">
-            <span class="step__num">01</span>
-            <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
-            <h3 class="step__title">Escolha seu look.</h3>
-            <p>Encontre suas peças favoritas no site.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">02</span>
-            <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
-            <h3 class="step__title">Converse com a gente.</h3>
-            <p>Chame nossa equipe pelo WhatsApp.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">03</span>
-            <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
-            <h3 class="step__title">Confirme seu pedido.</h3>
-            <p>Confira tamanhos, valores e disponibilidade.</p>
-          </li>
-          <li class="step">
-            <span class="step__num">04</span>
-            <span class="step__icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
-            <h3 class="step__title">Receba sua compra.</h3>
-            <p>Combine a entrega ou retirada.</p>
-          </li>
-        </ol>
-        <div class="center">
-          <a href="#" data-wa class="btn btn--wa btn--lg">
-            <span class="btn__wa" aria-hidden="true"><svg class="icon"><use href="#i-whatsapp"/></svg></span>Quero fazer meu pedido!
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 09 · CTA FINAL ===================== -->
+    <!-- ===================== 08 · CTA FINAL ===================== -->
     <section class="cta" id="contato" aria-labelledby="cta-title">
       <div class="cta__grid">
         <figure class="cta__media">
@@ -449,7 +419,7 @@
       </div>
     </section>
 
-    <!-- ===================== 10 · FAQ ===================== -->
+    <!-- ===================== 09 · FAQ ===================== -->
     <section class="section section--cream" id="faq" aria-labelledby="faq-title">
       <div class="container faq__grid">
         <header class="faq__head">
@@ -488,7 +458,7 @@
     </section>
   </main>
 
-  <!-- ===================== 11 · FOOTER ===================== -->
+  <!-- ===================== 10 · FOOTER ===================== -->
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">

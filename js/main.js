@@ -325,7 +325,7 @@ function initMotion() {
 
   const groups = [
     [".cat-card__media, .prod__media, .cta__media", "img"],
-    [".section-head, .fit__intro, .fit__panel, .dif, .step, .first__text, .faq__head, .faq, .cta__text", "up"],
+    [".section-head, .fit__intro, .fit__panel, .chat__text, .first__text, .faq__head, .faq, .cta__text", "up"],
   ];
   const targets = [];
   groups.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach((el) => {
@@ -464,6 +464,53 @@ function initFirst() {
   io.observe(art);
 }
 
+/* ---------- Como comprar: a conversa se escreve sozinha quando aparece na tela ---------- */
+function initChat() {
+  const root = document.querySelector("[data-chat]");
+  if (!root) return;
+  const msgs = [...root.querySelectorAll(".msg:not(.msg--typing)")];
+  const typing = root.querySelector("[data-chat-typing]");
+  const status = root.querySelector("[data-chat-status]");
+  const steps = [...root.querySelectorAll(".chat__step")];
+  const replay = root.querySelector("[data-chat-replay]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lightStep = (n) => steps.forEach((s) => s.classList.toggle("is-on", Number(s.dataset.stepLabel) <= n));
+
+  if (reduce || !("IntersectionObserver" in window)) { lightStep(3); return; }
+  root.classList.add("is-ready");
+
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let run = 0;
+  const play = async () => {
+    const id = ++run;
+    replay.hidden = true;
+    msgs.forEach((m) => m.classList.remove("is-shown"));
+    lightStep(0);
+    for (const m of msgs) {
+      if (id !== run) return;
+      const fromShop = m.classList.contains("msg--shop");
+      if (fromShop) {
+        // a loja "digita" antes de responder
+        status.textContent = "digitando…";
+        typing.classList.add("is-shown");
+        await wait(m.classList.contains("msg--img") ? 900 : 1300);
+        typing.classList.remove("is-shown");
+        status.textContent = "online";
+      } else {
+        await wait(900);
+      }
+      if (id !== run) return;
+      lightStep(Number(m.dataset.step));
+      m.classList.add("is-shown");
+      await wait(500);
+    }
+    replay.hidden = false;
+  };
+  replay.addEventListener("click", play);
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.35 });
+  io.observe(root.querySelector(".phone"));
+}
+
 renderProducts();
 wireLinks();
 initHeader();
@@ -473,4 +520,5 @@ initFloat();
 initMotion();
 initFit();
 initFirst();
+initChat();
 initHeroSlides();
