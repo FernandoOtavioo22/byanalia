@@ -32,17 +32,20 @@ const CONFIG = {
    PRODUTOS EM DESTAQUE
    - front / back: foto de frente e de costas (caminho local, ex.: "img/produtos/peca-frente.webp")
    - price: texto livre. Ex.: "R$ 189,90". Use "Sob consulta" se preferir não mostrar.
-   - sizes: lista de tamanhos, ex.: ["P", "M", "G"]. Deixe [] para não mostrar.
+   - cat: categoria usada nas bolinhas de filtro (ex.: "Vestidos")
+   - sizes: tamanhos que a cliente escolhe antes de pôr na sacola. CONFIRMAR com a loja.
    - badge: etiqueta opcional ("Novo", "Favorito"...) ou "" para nenhuma.
    --------------------------------------------------------- */
 const P = "img/produtos/";
+// tamanhos padrão (mesma tabela do provador) — troque por peça se for diferente
+const S = ["PP", "P", "M", "G", "GG"];
 const PRODUCTS = [
-  { name: "Macacão Cinto",  price: "Sob consulta", sizes: [], badge: "", front: P + "macacao-cinto-frente.webp",  back: P + "macacao-cinto-costas.webp",  alt: "Macacão rosa com decote transpassado e cinto com fivela dourada" },
-  { name: "Macacão Lua",    price: "Sob consulta", sizes: [], badge: "", front: P + "macacao-lua-frente.webp",    back: P + "macacao-lua-costas.webp",    alt: "Macacão vermelho de um ombro só com recorte vazado na cintura" },
-  { name: "Vestido Aline",  price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-aline-frente.webp",  back: P + "vestido-aline-costas.webp",  alt: "Vestido vermelho curto, gola alta e saia evasê" },
-  { name: "Vestido Brisa",  price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-brisa-frente.jpg",   back: P + "vestido-brisa-costas.jpg",   alt: "Vestido off-white de um ombro só com saia balonê" },
-  { name: "Vestido Elis",   price: "Sob consulta", sizes: [], badge: "", front: P + "vestido-elis-frente.webp",   back: P + "vestido-elis-costas.jpg",    alt: "Vestido branco ombro a ombro com babado" },
-  { name: "Short Saia",     price: "Sob consulta", sizes: [], badge: "", front: P + "short-saia-frente.jpg",      back: P + "short-saia-costas.jpg",      alt: "Short saia off-white com cintura alta, usado com blusa frente única vermelha" },
+  { name: "Macacão Cinto",  cat: "Macacões", price: "Sob consulta", sizes: S, badge: "", front: P + "macacao-cinto-frente.webp",  back: P + "macacao-cinto-costas.webp",  alt: "Macacão rosa com decote transpassado e cinto com fivela dourada" },
+  { name: "Macacão Lua",    cat: "Macacões", price: "Sob consulta", sizes: S, badge: "", front: P + "macacao-lua-frente.webp",    back: P + "macacao-lua-costas.webp",    alt: "Macacão vermelho de um ombro só com recorte vazado na cintura" },
+  { name: "Vestido Aline",  cat: "Vestidos", price: "Sob consulta", sizes: S, badge: "", front: P + "vestido-aline-frente.webp",  back: P + "vestido-aline-costas.webp",  alt: "Vestido vermelho curto, gola alta e saia evasê" },
+  { name: "Vestido Brisa",  cat: "Vestidos", price: "Sob consulta", sizes: S, badge: "", front: P + "vestido-brisa-frente.jpg",   back: P + "vestido-brisa-costas.jpg",   alt: "Vestido off-white de um ombro só com saia balonê" },
+  { name: "Vestido Elis",   cat: "Vestidos", price: "Sob consulta", sizes: S, badge: "", front: P + "vestido-elis-frente.webp",   back: P + "vestido-elis-costas.jpg",    alt: "Vestido branco ombro a ombro com babado" },
+  { name: "Short Saia",     cat: "Shorts e saias", price: "Sob consulta", sizes: S, badge: "", front: P + "short-saia-frente.jpg",      back: P + "short-saia-costas.jpg",      alt: "Short saia off-white com cintura alta, usado com blusa frente única vermelha" },
 ];
 
 /* =========================================================
@@ -69,7 +72,9 @@ const escapeHtml = (s) =>
 
 document.documentElement.classList.add("js");
 
-/* ---------- Produtos: cada card mostra a frente e, ao trocar, as costas ---------- */
+/* ---------- Catálogo: bolinhas de categoria + cards com tamanho e sacola ---------- */
+const slug = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 function renderProducts() {
   const grid = document.getElementById("product-grid");
   if (!grid) return;
@@ -78,8 +83,9 @@ function renderProducts() {
     const name = escapeHtml(p.name);
     const alt = escapeHtml(p.alt || p.name);
     const hasBack = Boolean(p.back);
+    const sizes = p.sizes || [];
     return `
-      <li class="prod">
+      <li class="prod" data-cat="${slug(p.cat || "")}" data-index="${k}">
         <div class="prod__media">
           <img class="prod__img prod__img--front" loading="lazy" decoding="async" width="600" height="800"
                src="${escapeHtml(p.front)}" alt="${alt}, vista de frente">
@@ -96,22 +102,209 @@ function renderProducts() {
             <h3 class="prod__name">${name}</h3>
             <p class="prod__price">${escapeHtml(p.price)}</p>
           </div>
-          ${p.sizes && p.sizes.length ? `<p class="prod__sizes"><span class="sr-only">Tamanhos: </span>${p.sizes.map(escapeHtml).join("<span aria-hidden=\"true\"> · </span>")}</p>` : ""}
-          <a class="prod__btn" href="${waLink(CONFIG.messages.product(p.name))}"
-             target="_blank" rel="noopener" aria-label="Quero essa peça: ${name} (abre o WhatsApp)">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero essa peça!
-          </a>
+          ${sizes.length ? `<div class="prod__sizes-pick" role="group" aria-label="Tamanho do ${name}">
+            ${sizes.map((s) => `<button type="button" class="size" aria-pressed="false" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("")}
+          </div>
+          <p class="prod__hint" aria-live="polite"></p>` : ""}
+          <button type="button" class="prod__add" data-add>
+            <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span>Pôr na sacola</span>
+          </button>
+          <a class="prod__direct" href="${waLink(CONFIG.messages.product(p.name))}" target="_blank" rel="noopener">ou pedir só esta pelo WhatsApp</a>
         </div>
       </li>`;
   }).join("");
 
   const note = document.createElement("p");
   note.className = "demo-note";
-  note.textContent = "Tamanhos, cores e valores sob consulta. Fale com a gente pelo WhatsApp.";
+  note.textContent = "Valores e disponibilidade são confirmados pela loja no WhatsApp.";
   grid.after(note);
 
   initProductViews(grid);
+  initCategories(grid);
+  initCardBag(grid);
 }
+
+/* Bolinhas de categoria: montadas a partir dos produtos e filtram a grade sem recarregar */
+function initCategories(grid) {
+  const wrap = document.querySelector("[data-cats]");
+  if (!wrap) return;
+  const status = document.querySelector("[data-catalog-status]");
+  const cats = [];
+  PRODUCTS.forEach((p) => {
+    if (!p.cat) return;
+    const found = cats.find((c) => c.id === slug(p.cat));
+    if (found) found.count++; else cats.push({ id: slug(p.cat), label: p.cat, img: p.front, count: 1 });
+  });
+  const item = (id, label, count, img) => `
+    <button type="button" class="cat" data-filter="${id}" aria-pressed="${id === "tudo"}">
+      <span class="cat__img${img ? "" : " cat__img--all"}">${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async">` : "Tudo"}</span>
+      <span class="cat__label"><span class="cat__name">${escapeHtml(label)}</span><span class="cat__count">${count} ${count === 1 ? "peça" : "peças"}</span></span>
+    </button>`;
+  wrap.innerHTML = item("tudo", "Ver tudo", PRODUCTS.length) + cats.map((c) => item(c.id, c.label, c.count, c.img)).join("");
+
+  wrap.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    wrap.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    let n = 0;
+    grid.querySelectorAll(".prod").forEach((li) => {
+      const show = f === "tudo" || li.dataset.cat === f;
+      li.hidden = !show;
+      li.classList.remove("is-entering");
+      if (show) { void li.offsetWidth; li.style.setProperty("--n", n++); li.classList.add("is-entering"); }
+    });
+    if (status) status.textContent = `${n} ${n === 1 ? "peça" : "peças"}: ${btn.querySelector(".cat__name").textContent}`;
+  });
+}
+
+/* Card: escolhe o tamanho e põe na sacola */
+function initCardBag(grid) {
+  grid.querySelectorAll(".prod").forEach((card) => {
+    const p = PRODUCTS[Number(card.dataset.index)];
+    const pick = card.querySelector(".prod__sizes-pick");
+    const hint = card.querySelector(".prod__hint");
+    const add = card.querySelector("[data-add]");
+    const label = add.querySelector("span");
+    let size = "";
+    if (pick) pick.addEventListener("click", (e) => {
+      const b = e.target.closest(".size");
+      if (!b) return;
+      size = b.dataset.size;
+      pick.querySelectorAll(".size").forEach((s) => s.setAttribute("aria-pressed", String(s === b)));
+      pick.classList.remove("is-missing");
+      hint.textContent = "";
+    });
+    add.addEventListener("click", () => {
+      if (pick && !size) {
+        pick.classList.remove("is-missing"); void pick.offsetWidth; pick.classList.add("is-missing");
+        hint.textContent = "Escolha o tamanho primeiro.";
+        pick.querySelector(".size").focus();
+        return;
+      }
+      Bag.add(p, size);
+      add.classList.add("is-added"); label.textContent = "Na sacola ✓";
+      clearTimeout(add._t);
+      add._t = setTimeout(() => { add.classList.remove("is-added"); label.textContent = "Pôr na sacola"; }, 1800);
+    });
+  });
+}
+
+/* ---------- Sacola: guarda no navegador e finaliza numa mensagem só ---------- */
+const Bag = (() => {
+  const KEY = "byanalia-sacola";
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
+  let root, list, empty, foot, send, totalEl, countEl, openers, lastFocus, toast, toastText, toastTimer;
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} };
+  const count = () => items.reduce((n, i) => n + i.qty, 0);
+  const message = () => {
+    const lines = items.map((i) => `• ${i.name}${i.size ? ` — tam. ${i.size}` : ""} (${i.qty} ${i.qty === 1 ? "unidade" : "unidades"})`);
+    return `Olá! Montei minha sacola no site da By Anália:\n\n${lines.join("\n")}\n\nPode me passar os valores e a disponibilidade?`;
+  };
+
+  const render = () => {
+    const n = count();
+    countEl.hidden = n === 0;
+    countEl.textContent = n;
+    document.querySelector(".header__bag").setAttribute("aria-label", `Abrir sacola (${n} ${n === 1 ? "peça" : "peças"})`);
+    totalEl.textContent = n ? `(${n})` : "";
+    empty.hidden = n > 0;
+    foot.hidden = n === 0;
+    list.hidden = n === 0;
+    list.innerHTML = items.map((i, k) => `
+      <li class="bag-item">
+        <img class="bag-item__img" src="${escapeHtml(i.img)}" alt="" width="76" height="101">
+        <div>
+          <p class="bag-item__name">${escapeHtml(i.name)}</p>
+          <p class="bag-item__meta">${i.size ? "Tamanho " + escapeHtml(i.size) : ""}</p>
+          <div class="qty" role="group" aria-label="Quantidade de ${escapeHtml(i.name)}">
+            <button type="button" data-qty="-1" data-k="${k}" aria-label="Diminuir"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output>${i.qty}</output>
+            <button type="button" data-qty="1" data-k="${k}" aria-label="Aumentar"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <button type="button" class="bag-item__remove" data-remove="${k}">Remover</button>
+      </li>`).join("");
+    send.href = waLink(message());
+  };
+
+  const hideToast = () => { toast.classList.remove("is-on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => (toast.hidden = true), 300); };
+  const showToast = (text) => {
+    clearTimeout(toastTimer);
+    toastText.textContent = text;
+    toast.hidden = false;
+    requestAnimationFrame(() => toast.classList.add("is-on"));
+    toastTimer = setTimeout(hideToast, 3800);
+  };
+  const open = () => {
+    lastFocus = document.activeElement;
+    root.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-open")));
+    document.body.classList.add("bag-open");
+    openers.forEach((b) => b.setAttribute("aria-expanded", "true"));
+    hideToast();
+    setTimeout(() => root.querySelector(".bag__head [data-bag-close]").focus(), 60);
+  };
+  const close = (goto) => {
+    root.classList.remove("is-open");
+    document.body.classList.remove("bag-open");
+    openers.forEach((b) => b.setAttribute("aria-expanded", "false"));
+    setTimeout(() => { if (!root.classList.contains("is-open")) root.hidden = true; }, 450);
+    if (goto) document.getElementById("colecao").scrollIntoView({ behavior: "smooth" });
+    else if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+  };
+
+  const add = (p, size) => {
+    const found = items.find((i) => i.name === p.name && i.size === size);
+    if (found) found.qty++; else items.push({ name: p.name, size, qty: 1, img: p.front });
+    save(); render();
+    countEl.classList.remove("is-bump"); void countEl.offsetWidth; countEl.classList.add("is-bump");
+    showToast(`${p.name}${size ? " (" + size + ")" : ""} na sacola`);
+  };
+
+  const init = () => {
+    root = document.querySelector("[data-bag]");
+    if (!root) return;
+    list = root.querySelector("[data-bag-list]");
+    empty = root.querySelector("[data-bag-empty]");
+    foot = root.querySelector("[data-bag-foot]");
+    send = root.querySelector("[data-bag-send]");
+    totalEl = root.querySelector("[data-bag-total]");
+    countEl = document.querySelector("[data-bag-count]");
+    openers = [...document.querySelectorAll("[data-bag-open]")];
+    toast = document.querySelector("[data-toast]");
+    toastText = toast.querySelector("[data-toast-text]");
+
+    openers.forEach((b) => b.addEventListener("click", open));
+    root.querySelectorAll("[data-bag-close]").forEach((b) => b.addEventListener("click", () => close(b.hasAttribute("data-bag-goto"))));
+    list.addEventListener("click", (e) => {
+      const q = e.target.closest("[data-qty]");
+      const r = e.target.closest("[data-remove]");
+      if (q) {
+        const k = Number(q.dataset.k);
+        items[k].qty = Math.max(0, items[k].qty + Number(q.dataset.qty));
+        if (!items[k].qty) items.splice(k, 1);
+      } else if (r) items.splice(Number(r.dataset.remove), 1);
+      else return;
+      save(); render();
+      if (!items.length) root.querySelector(".bag__head [data-bag-close]").focus();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (root.hidden) return;
+      if (e.key === "Escape") close();
+      if (e.key === "Tab") { // mantém o foco dentro da sacola
+        const f = [...root.querySelectorAll(".bag__panel button, .bag__panel a[href]")].filter((el) => el.offsetParent !== null);
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    render();
+  };
+  return { init, add };
+})();
 
 /* Frente / costas: botões (todo dispositivo), passar o mouse (desktop) e deslizar (celular) */
 function initProductViews(grid) {
@@ -511,6 +704,7 @@ function initChat() {
   io.observe(root.querySelector(".phone"));
 }
 
+Bag.init();
 renderProducts();
 wireLinks();
 initHeader();
