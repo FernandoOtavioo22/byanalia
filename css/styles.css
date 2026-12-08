@@ -424,8 +424,8 @@ body.menu-open { overflow: hidden; }
   /* modelo empurrada para a direita; o céu à esquerda recebe o texto */
   .hero__slide { overflow: hidden; }
   /* cada modelo empurrada para a direita; o lado esquerdo recebe o texto */
-  .hero__slide--sea img { object-position: center 18%; scale: 1.12; translate: 5% 0; }
-  /* céu claro do pôr do sol atrás do texto: véu extra só nesta foto */
+  .hero__slide--sea img { object-position: center 30%; scale: -1.14 1.14; translate: 7% 0; } /* espelhada: ela fica à direita, longe do texto */
+  /* campo claro e ensolarado atrás do texto: véu extra só nesta foto */
   .hero__slide--sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40, 30, 24, .68) 0%, rgba(40, 30, 24, .45) 34%, rgba(40, 30, 24, 0) 58%); }
   .hero__slide--hat img { object-position: center 60%; scale: 1.1; translate: 5% 0; }
   .hero__slide--dress img { object-position: center 30%; scale: 1.1; translate: 6% 4%; }
@@ -440,7 +440,7 @@ body.menu-open { overflow: hidden; }
   .hero__actions .btn { padding-inline: 26px; }
 }
 @media (min-width: 960px) and (max-width: 1199px) {
-  .hero__slide--sea img { scale: 1.2; translate: 9% 0; }
+  .hero__slide--sea img { scale: -1.2 1.2; translate: 9% 0; }
   .hero__slide--hat img, .hero__slide--dress img { scale: 1.22; translate: 10% 4%; }
   .hero__text { max-width: 470px; }
 }
